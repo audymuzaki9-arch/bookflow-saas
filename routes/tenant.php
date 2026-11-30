@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Tenant\AppointmentController;
 use App\Http\Controllers\Tenant\Auth\LoginController as TenantLoginController;
 use App\Http\Controllers\Tenant\Auth\RegisterController;
 use App\Http\Controllers\Tenant\DashboardController;
@@ -37,6 +38,10 @@ Route::middleware('web')->group(function (): void {
 
             // Management area: workspace owners only.
             Route::middleware('role:tenant')->group(function (): void {
+                Route::post('appointments/{appointment}/confirm', [AppointmentController::class, 'confirm'])->name('appointments.confirm');
+                Route::post('appointments/{appointment}/complete', [AppointmentController::class, 'complete'])->name('appointments.complete');
+                Route::post('appointments/{appointment}/cancel', [AppointmentController::class, 'cancel'])->name('appointments.cancel');
+
                 Route::resource('services', ServiceController::class);
                 Route::resource('categories', ServiceCategoryController::class)
                     ->except(['show', 'create', 'edit']);
@@ -47,6 +52,7 @@ Route::middleware('web')->group(function (): void {
                 Route::put('settings/working-hours', [WorkingHourController::class, 'update'])->name('working-hours.update');
                 Route::resource('holidays', HolidayController::class)->except(['show']);
                 Route::get('plan', PlanController::class)->name('plan.show');
+                Route::post('plan/subscribe', [PlanController::class, 'subscribe'])->name('plan.subscribe');
             });
         });
 });

@@ -4,11 +4,11 @@
     <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <p class="text-xs font-medium tracking-wide text-slate-500 uppercase">{{ __('admin.dashboard.mrr') }}</p>
-            <p class="mt-2 text-2xl font-bold text-slate-900">${{ number_format($mrr, 2) }}</p>
+            <p class="mt-2 text-2xl font-bold text-slate-900">{{ money($mrr) }}</p>
         </div>
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <p class="text-xs font-medium tracking-wide text-slate-500 uppercase">{{ __('admin.dashboard.arr') }}</p>
-            <p class="mt-2 text-2xl font-bold text-slate-900">${{ number_format($arr, 2) }}</p>
+            <p class="mt-2 text-2xl font-bold text-slate-900">{{ money($arr) }}</p>
         </div>
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <p class="text-xs font-medium tracking-wide text-slate-500 uppercase">{{ __('admin.dashboard.active_tenants') }}</p>

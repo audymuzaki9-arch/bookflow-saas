@@ -29,8 +29,8 @@
                             <span class="block text-xs text-slate-500">{{ $plan->slug }}</span>
                         </td>
                         <td class="px-4 py-3 text-slate-700">
-                            ${{ number_format((float) $plan->price_monthly, 2) }} / mo
-                            <span class="block text-xs text-slate-500">${{ number_format((float) $plan->price_yearly, 2) }} / yr</span>
+                            {{ money((float) $plan->price_monthly) }} / mo
+                            <span class="block text-xs text-slate-500">{{ money((float) $plan->price_yearly) }} / yr</span>
                         </td>
                         <td class="px-4 py-3 text-xs text-slate-600">
                             {{ __('admin.plans.max_staff') }}: {{ $plan->max_staff }} ·

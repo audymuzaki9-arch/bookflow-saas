@@ -180,8 +180,31 @@ return [
         'of' => 'of',
         'quota_staff' => 'Staff accounts',
         'quota_services' => 'Services',
-        'quota_bookings' => 'Bookings / month',
+        'quota_bookings_month' => 'Bookings / month',
         'unlimited' => 'Unlimited',
+        'available_plans' => 'Available Plans',
+        'subscribe' => 'Request This Plan',
+        'current' => 'Current',
+        'pending' => 'Pending Verification',
+        'pending_note' => 'Your :plan request is awaiting verification by the platform team.',
+    ],
+
+    'billing' => [
+        'requested' => 'Your plan request was submitted. It will be activated after verification.',
+        'pending_exists' => 'You already have a plan request awaiting verification.',
+        'already_on_plan' => 'You are already on this plan.',
+    ],
+
+    'appointments' => [
+        'actions' => 'Actions',
+        'confirm' => 'Confirm',
+        'complete' => 'Complete',
+        'cancel' => 'Cancel',
+        'cancel_confirm' => 'Cancel this booking? The time slot becomes available again.',
+        'confirmed' => 'The booking was confirmed.',
+        'completed' => 'The booking was completed.',
+        'cancelled' => 'The booking was cancelled.',
+        'invalid_transition' => 'This booking was already updated.',
     ],
 
     'limits' => [

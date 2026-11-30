@@ -56,6 +56,7 @@
                     <th class="px-4 py-3 text-left">{{ __('tenant.dashboard.customer') }}</th>
                     <th class="px-4 py-3 text-left">{{ __('tenant.dashboard.staff') }}</th>
                     <th class="px-4 py-3 text-left">{{ __('tenant.dashboard.status') }}</th>
+                    <th class="px-4 py-3 text-right">{{ __('tenant.appointments.actions') }}</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -75,10 +76,31 @@
                                 {{ Str::of($appointment->status)->replace('_', ' ')->ucfirst() }}
                             </span>
                         </td>
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                            @if ($appointment->status === \App\Models\Appointment::STATUS_PENDING)
+                                <form method="POST" action="{{ route('tenant.appointments.confirm', $appointment) }}" class="inline">
+                                    @csrf
+                                    <button type="submit" class="text-xs font-medium text-emerald-600 hover:text-emerald-700">{{ __('tenant.appointments.confirm') }}</button>
+                                </form>
+                            @endif
+                            @if ($appointment->status === \App\Models\Appointment::STATUS_CONFIRMED)
+                                <form method="POST" action="{{ route('tenant.appointments.complete', $appointment) }}" class="inline">
+                                    @csrf
+                                    <button type="submit" class="text-xs font-medium text-brand-600 hover:text-brand-700">{{ __('tenant.appointments.complete') }}</button>
+                                </form>
+                            @endif
+                            @if (in_array($appointment->status, [\App\Models\Appointment::STATUS_PENDING, \App\Models\Appointment::STATUS_CONFIRMED], true))
+                                <form method="POST" action="{{ route('tenant.appointments.cancel', $appointment) }}" class="inline"
+                                      onsubmit="return confirm('{{ __('tenant.appointments.cancel_confirm') }}')">
+                                    @csrf
+                                    <button type="submit" class="ml-2 text-xs font-medium text-red-600 hover:text-red-700">{{ __('tenant.appointments.cancel') }}</button>
+                                </form>
+                            @endif
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="px-4 py-10 text-center text-slate-500">{{ __('tenant.dashboard.empty_today') }}</td>
+                        <td colspan="6" class="px-4 py-10 text-center text-slate-500">{{ __('tenant.dashboard.empty_today') }}</td>
                     </tr>
                 @endforelse
             </tbody>

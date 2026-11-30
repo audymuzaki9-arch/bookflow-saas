@@ -67,10 +67,17 @@ class Tenant extends Model
      */
     public function activeSubscription(): HasOne
     {
+        // ofMany with a closure keeps the status filters inside the
+        // aggregate query: latestOfMany alone would pick the newest
+        // subscription of ANY status (e.g. a pending request) and
+        // then filter it out, missing the still-active plan.
         return $this->hasOne(Subscription::class)
-            ->where('status', Subscription::STATUS_ACTIVE)
-            ->where(fn ($query) => $query->whereNull('ends_at')->orWhere('ends_at', '>=', now()))
-            ->latestOfMany();
+            ->ofMany(
+                ['id' => 'max'],
+                fn ($query) => $query
+                    ->where('status', Subscription::STATUS_ACTIVE)
+                    ->where(fn ($inner) => $inner->whereNull('ends_at')->orWhere('ends_at', '>=', now())),
+            );
     }
 
     /**
@@ -129,5 +136,13 @@ class Tenant extends Model
         return Attribute::get(
             fn (): string => url('/book/'.$this->slug),
         );
+    }
+
+    /**
+     * Bind {tenant} route parameters by the public slug.
+     */
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
     }
 }

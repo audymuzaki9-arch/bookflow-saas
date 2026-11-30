@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
             require __DIR__.'/../routes/installer.php';
             require __DIR__.'/../routes/admin.php';
             require __DIR__.'/../routes/tenant.php';
+            require __DIR__.'/../routes/booking.php';
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {

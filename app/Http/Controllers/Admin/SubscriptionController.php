@@ -32,6 +32,15 @@ class SubscriptionController extends Controller
     public function verify(Subscription $subscription): RedirectResponse
     {
         DB::transaction(function () use ($subscription): void {
+            // A newly approved plan replaces the tenant's current one.
+            $subscription->tenant->subscriptions()
+                ->where('status', Subscription::STATUS_ACTIVE)
+                ->whereKeyNot($subscription->id)
+                ->update([
+                    'status' => Subscription::STATUS_EXPIRED,
+                    'ends_at' => now(),
+                ]);
+
             $subscription->update([
                 'status' => Subscription::STATUS_ACTIVE,
                 'starts_at' => $subscription->starts_at ?? now(),

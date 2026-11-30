@@ -38,7 +38,7 @@
                                 </span>
                             @endif
                         </td>
-                        <td class="px-4 py-3 text-slate-700">{{ number_format((float) $service->price, 2) }}</td>
+                        <td class="px-4 py-3 text-slate-700">{{ money((float) $service->price) }}</td>
                         <td class="px-4 py-3 text-xs text-slate-600">
                             {{ $service->staff->count() > 0 ? $service->staff->pluck('name')->implode(', ') : __('tenant.services.unassigned') }}
                         </td>
