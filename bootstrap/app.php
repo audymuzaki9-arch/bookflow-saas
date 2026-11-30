@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureAppNotInstalled;
+use App\Http\Middleware\EnsureUserIsSuperAdmin;
 use App\Http\Middleware\IdentifyTenant;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -14,13 +15,20 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
         then: function (): void {
             require __DIR__.'/../routes/installer.php';
+            require __DIR__.'/../routes/admin.php';
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'tenant' => IdentifyTenant::class,
             'installer.locked' => EnsureAppNotInstalled::class,
+            'super_admin' => EnsureUserIsSuperAdmin::class,
         ]);
+
+        // Guard redirects: guests land on the admin sign-in form, already
+        // authenticated users on the admin dashboard.
+        $middleware->redirectGuestsTo(fn (): string => route('admin.login'));
+        $middleware->redirectUsersTo(fn (): string => route('admin.dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
