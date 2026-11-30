@@ -11,10 +11,10 @@ class CreateAdminAccountRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        // The environment must already be configured and the app
-        // must not be installed yet.
+        // The environment step must already have configured MySQL and the
+        // application must not be installed yet.
         return ! is_file(storage_path('installed'))
-            && $this->session()->get('installer.environment_saved') === true;
+            && config('database.default') === 'mysql';
     }
 
     /**

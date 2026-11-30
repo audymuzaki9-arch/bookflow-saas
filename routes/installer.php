@@ -7,9 +7,9 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | Web Installer
 |--------------------------------------------------------------------------
-| Guided installation wizard for non-technical buyers. The whole group is
-| blocked by the `installer.locked` middleware once the application has
-| been installed (storage/installed marker file exists).
+| Guided installation wizard for non-technical buyers. All routes except
+| the final "complete" screen are blocked by the `installer.locked`
+| middleware once the application has been installed.
 */
 
 Route::middleware(['web', 'installer.locked'])
@@ -21,5 +21,8 @@ Route::middleware(['web', 'installer.locked'])
         Route::post('/environment', [InstallerController::class, 'saveEnvironment'])->name('environment.save');
         Route::get('/account', [InstallerController::class, 'account'])->name('account');
         Route::post('/account', [InstallerController::class, 'saveAccount'])->name('account.save');
-        Route::get('/complete', [InstallerController::class, 'complete'])->name('complete');
     });
+
+Route::middleware('web')
+    ->get('/install/complete', [InstallerController::class, 'complete'])
+    ->name('installer.complete');

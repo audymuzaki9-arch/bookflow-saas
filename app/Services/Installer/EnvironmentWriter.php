@@ -23,7 +23,7 @@ class EnvironmentWriter
         $path = base_path('.env');
 
         if (! is_file($path) || ! is_writable($path)) {
-            throw new RuntimeException(__('installer/environment.env_not_writable'));
+            throw new RuntimeException(__('installer.environment.env_not_writable'));
         }
 
         $content = (string) file_get_contents($path);
@@ -33,7 +33,7 @@ class EnvironmentWriter
         }
 
         if (file_put_contents($path, $content) === false) {
-            throw new RuntimeException(__('installer/environment.env_not_writable'));
+            throw new RuntimeException(__('installer.environment.env_not_writable'));
         }
 
         Artisan::call('optimize:clear');

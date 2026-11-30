@@ -51,7 +51,7 @@ class DatabaseConnectionTester
         try {
             new PDO($dsn, $username, (string) $password, self::PDO_OPTIONS);
         } catch (PDOException $exception) {
-            throw new RuntimeException(__('installer/environment.connection_failed', [
+            throw new RuntimeException(__('installer.environment.connection_failed', [
                 'reason' => $exception->getMessage(),
             ]));
         }
@@ -80,7 +80,7 @@ class DatabaseConnectionTester
                 ),
             );
         } catch (PDOException $exception) {
-            throw new RuntimeException(__('installer/environment.database_creation_failed', [
+            throw new RuntimeException(__('installer.environment.database_creation_failed', [
                 'reason' => $exception->getMessage(),
             ]));
         }
@@ -105,7 +105,7 @@ class DatabaseConnectionTester
         try {
             $this->connect($dsn, $config['username'], $config['password']);
         } catch (PDOException $exception) {
-            throw new RuntimeException(__('installer/environment.connection_failed', [
+            throw new RuntimeException(__('installer.environment.connection_failed', [
                 'reason' => $exception->getMessage(),
             ]));
         }

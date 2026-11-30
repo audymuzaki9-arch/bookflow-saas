@@ -46,13 +46,13 @@ class RequirementsChecker
     protected function permissionPaths(): array
     {
         return [
-            __('installer/requirements.storage_directory') => storage_path(),
-            __('installer/requirements.framework_cache') => storage_path('framework/cache'),
-            __('installer/requirements.framework_sessions') => storage_path('framework/sessions'),
-            __('installer/requirements.framework_views') => storage_path('framework/views'),
-            __('installer/requirements.application_logs') => storage_path('logs'),
-            __('installer/requirements.bootstrap_cache') => base_path('bootstrap/cache'),
-            __('installer/requirements.environment_file') => base_path('.env'),
+            __('installer.requirements.storage_directory') => storage_path(),
+            __('installer.requirements.framework_cache') => storage_path('framework/cache'),
+            __('installer.requirements.framework_sessions') => storage_path('framework/sessions'),
+            __('installer.requirements.framework_views') => storage_path('framework/views'),
+            __('installer.requirements.application_logs') => storage_path('logs'),
+            __('installer.requirements.bootstrap_cache') => base_path('bootstrap/cache'),
+            __('installer.requirements.environment_file') => base_path('.env'),
         ];
     }
 

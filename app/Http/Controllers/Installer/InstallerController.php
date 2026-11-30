@@ -33,7 +33,7 @@ class InstallerController extends Controller
     ) {}
 
     /**
-     * Step 1 — server requirements and permissions overview.
+     * Step 1 â€” server requirements and permissions overview.
      */
     public function requirements(): View
     {
@@ -48,7 +48,7 @@ class InstallerController extends Controller
     }
 
     /**
-     * Step 2 — environment and database configuration form.
+     * Step 2 â€” environment and database configuration form.
      */
     public function environment(): View
     {
@@ -56,7 +56,7 @@ class InstallerController extends Controller
     }
 
     /**
-     * Step 2 submit — test the connection, write the .env file
+     * Step 2 submit â€” test the connection, write the .env file
      * and prepare the next step.
      */
     public function saveEnvironment(SaveEnvironmentRequest $request): RedirectResponse
@@ -88,17 +88,15 @@ class InstallerController extends Controller
         // Regenerate a fresh application key so every purchase ships unique.
         Artisan::call('key:generate', ['--force' => true]);
 
-        $request->session()->put('installer.environment_saved', true);
-
         return redirect()->route('installer.account');
     }
 
     /**
-     * Step 3 — first Super Admin account form.
+     * Step 3 â€” first Super Admin account form.
      */
-    public function account(Request $request): View|RedirectResponse
+    public function account(): View|RedirectResponse
     {
-        if ($request->session()->get('installer.environment_saved') !== true) {
+        if (config('database.default') !== 'mysql') {
             return redirect()->route('installer.environment');
         }
 
@@ -106,7 +104,7 @@ class InstallerController extends Controller
     }
 
     /**
-     * Step 3 submit — migrate, seed, create the Super Admin
+     * Step 3 submit â€” migrate, seed, create the Super Admin
      * and lock the installer.
      */
     public function saveAccount(CreateAdminAccountRequest $request): RedirectResponse
@@ -135,7 +133,7 @@ class InstallerController extends Controller
             return back()
                 ->withInput($request->safe()->except(['password', 'password_confirmation']))
                 ->withErrors([
-                    'general' => __('installer/account.installation_failed', [
+                    'general' => __('installer.account.installation_failed', [
                         'reason' => $exception->getMessage(),
                     ]),
                 ]);
@@ -145,7 +143,7 @@ class InstallerController extends Controller
     }
 
     /**
-     * Step 4 — success page.
+     * Step 4 â€” success page.
      */
     public function complete(Request $request): View|RedirectResponse
     {
@@ -170,7 +168,7 @@ class InstallerController extends Controller
         ], JSON_PRETTY_PRINT);
 
         if ($payload === false || file_put_contents(storage_path('installed'), $payload) === false) {
-            throw new RuntimeException(__('installer/account.marker_not_writable'));
+            throw new RuntimeException(__('installer.account.marker_not_writable'));
         }
     }
 }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ __('installer/brand') }}</title>
+    <title>{{ __('installer.brand') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-full bg-white antialiased">
@@ -33,7 +33,7 @@
         </main>
 
         <footer class="py-6 text-center text-xs text-slate-500">
-            {{ __('installer/footer') }}
+            {{ __('installer.footer') }}
         </footer>
     </div>
 </body>
