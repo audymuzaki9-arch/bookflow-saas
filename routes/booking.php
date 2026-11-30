@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Booking\ConfirmationController;
+use App\Http\Controllers\Booking\IcsController;
 use App\Http\Controllers\Booking\PageController;
 use App\Http\Controllers\Booking\SlotController;
 use Illuminate\Support\Facades\Route;
@@ -22,4 +23,5 @@ Route::prefix('book/{tenant}')
         Route::get('book/{service}', [SlotController::class, 'show'])->name('slots');
         Route::post('book/{service}', [SlotController::class, 'store'])->name('slots.store');
         Route::get('confirmed/{code}', [ConfirmationController::class, 'show'])->name('confirmation');
+        Route::get('confirmed/{code}/ics', [IcsController::class, 'show'])->name('ics');
     });

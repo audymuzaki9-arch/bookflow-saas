@@ -1,8 +1,15 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+/*
+|--------------------------------------------------------------------------
+| Scheduled Tasks
+|--------------------------------------------------------------------------
+| Tasks the platform scheduler runs. Buyers should point their cron at
+| `php artisan schedule:run` once per minute.
+*/
+
+Schedule::command('bookflow:send-reminders')
+    ->hourly()
+    ->withoutOverlapping();

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Tenant\AppointmentController;
 use App\Http\Controllers\Tenant\Auth\LoginController as TenantLoginController;
 use App\Http\Controllers\Tenant\Auth\RegisterController;
+use App\Http\Controllers\Tenant\CalendarController;
 use App\Http\Controllers\Tenant\DashboardController;
 use App\Http\Controllers\Tenant\HolidayController;
 use App\Http\Controllers\Tenant\PlanController;
@@ -35,6 +36,8 @@ Route::middleware('web')->group(function (): void {
         ->middleware(['auth', 'tenant', 'role:tenant,staff'])
         ->group(function (): void {
             Route::get('/', DashboardController::class)->name('dashboard');
+            Route::get('calendar', [CalendarController::class, 'index'])->name('calendar');
+            Route::get('calendar/events', [CalendarController::class, 'events'])->name('calendar.events');
 
             // Management area: workspace owners only.
             Route::middleware('role:tenant')->group(function (): void {

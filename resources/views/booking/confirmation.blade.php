@@ -43,5 +43,10 @@
                 <dd class="font-medium text-slate-900">{{ money((float) $appointment->total_price) }}</dd>
             </div>
         </dl>
+
+        <a href="{{ route('booking.ics', [$tenant, $appointment->booking_code]) }}"
+           class="mt-8 inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-400">
+            📅 {{ __('booking.confirmation.add_to_calendar') }}
+        </a>
     </div>
 </x-booking.layout>

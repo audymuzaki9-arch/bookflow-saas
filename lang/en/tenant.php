@@ -10,6 +10,7 @@
 return [
     'nav' => [
         'dashboard' => 'Dashboard',
+        'calendar' => 'Calendar',
         'services' => 'Services',
         'categories' => 'Categories',
         'staff' => 'Staff',
@@ -165,6 +166,11 @@ return [
         'created' => 'The holiday was created.',
         'updated' => 'The holiday was updated.',
         'deleted' => 'The holiday was deleted.',
+    ],
+
+    'calendar' => [
+        'title' => 'Calendar',
+        'subtitle' => 'All bookings of the month, colored by status.',
     ],
 
     'plan' => [

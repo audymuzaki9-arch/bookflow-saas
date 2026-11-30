@@ -25,6 +25,7 @@
                 @php($tenant = auth()->user()?->currentTenant())
                 @foreach ([
                     'dashboard' => [__('tenant.nav.dashboard'), 'tenant.dashboard'],
+                    'calendar' => [__('tenant.nav.calendar'), 'tenant.calendar'],
                     'services' => [__('tenant.nav.services'), 'tenant.services.index'],
                     'categories' => [__('tenant.nav.categories'), 'tenant.categories.index'],
                     'staff' => [__('tenant.nav.staff'), 'tenant.staff.index'],

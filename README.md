@@ -1,58 +1,85 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# BookFlow — Multi-Tenant Appointment & Booking SaaS
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+BookFlow is a white-label appointment booking platform built with Laravel. Businesses sign up, configure their services and schedules, and receive bookings from customers through their own public booking page — while the platform owner manages subscription plans and payments from a Super Admin panel.
 
-## About Laravel
+## Highlights
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Multi-tenancy, single database** — every table carries a `tenant_id` enforced by a global Eloquent scope (`App\Models\Scopes\TenantScope` + `App\Tenancy\TenantManager`), so cross-tenant leaks are impossible by construction.
+- **Public booking wizard** — a white-label `/book/{tenant}` page (brand color, currency and timezone come from the tenant) where guests pick a service, a day, a slot and enter their details. No customer account needed.
+- **Conflict-free slot engine** — `App\Services\Booking\BookingSlotService` computes open times from per-staff working hours, breaks, holidays and buffers, and reserves slots under a row lock using the PRD overlap formula.
+- **Subscription plans with quotas** — plans limit staff, services and monthly bookings. Tenants request upgrades in-app; the platform verifies manual bank transfers in the admin panel.
+- **Workspace dashboard & month calendar** — today's schedule with confirm/complete/cancel actions, plus a FullCalendar month view colored by booking status.
+- **.ICS downloads** — every confirmation page offers an "Add to Calendar" file (RFC 5545) customers can import anywhere.
+- **Email reminders** — a scheduled command sends one reminder per appointment ahead of the start time.
+- **Locked web installer** — a guided installer seeds the database, creates the super admin, and locks itself when finished.
+- **Quality baseline** — PSR-12 (Pint), PHPUnit feature suite, Form Request validation, CSRF protection, escaped Blade output, all UI strings translated in `lang/en/`.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Requirements
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Software    | Version        |
+|-------------|----------------|
+| PHP         | 8.4+           |
+| Laravel     | 13.x           |
+| MySQL       | 8.0+ (or SQLite for evaluation) |
+| Node.js/npm | 22+            |
+| Composer    | 2.x            |
 
-## Learning Laravel
+See [docs/INSTALLATION.md](docs/INSTALLATION.md) for the full walkthrough, including the scheduler cron job.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Quick Start
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```sh
+composer install
+npm install && npm run build
+cp .env.example .env          # set DB credentials
+php artisan key:generate
+php artisan migrate --seed    # plans + super admin
+php artisan db:seed --class=DemoSeeder   # optional demo workspace
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Open `http://127.0.0.1:8000` and follow the installer.
 
-## Contributing
+## Demo Accounts
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Panel        | Email               | Password      |
+|--------------|---------------------|---------------|
+| Super Admin  | admin@bookflow.test | `Password!234` |
+| Tenant Owner | budi@klinik.test    | `Password!234` |
 
-## Code of Conduct
+Demo workspace (after `DemoSeeder`): "Klinik Sehat Sejahtera" with two staff, two services, working hours, a holiday and bookings across the week. Public page: `/book/klinik-sehat-sejahtera`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## The Scheduler
 
-## Security Vulnerabilities
+Reminder emails are sent by the hourly scheduled task in `routes/console.php`. Point a cron entry at Laravel's scheduler:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```cron
+* * * * * cd /path/to/bookflow && php artisan schedule:run >> /dev/null 2>&1
+```
+
+Run `php artisan bookflow:send-reminders` manually to send due reminders now (safe to re-run: each appointment is reminded at most once).
+
+## Documentation
+
+- [Installation Guide](docs/INSTALLATION.md) — hosting requirements, installer, cron, production checklist.
+- [Customization Guide](docs/CUSTOMIZATION.md) — branding, translations, plan configuration, the slot engine's time conventions and where to extend.
+
+## Project Layout
+
+```
+app/
+  Console/Commands/     bookflow:send-reminders
+  Http/Controllers/     Admin, Booking (public), Tenant, Installer
+  Mail/                 AppointmentReminderMail
+  Models/Scopes/        TenantScope (global multi-tenancy scope)
+  Services/
+    Billing/            PlanLimiter (quota engine)
+    Booking/            BookingSlotService, IcsBuilder
+  Tenancy/              TenantManager (current-tenant registry)
+lang/en/                every UI string
+routes/                 admin.php, tenant.php, booking.php, installer.php
+```
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Commercial license. One purchase permits one production deployment.

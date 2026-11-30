@@ -63,6 +63,7 @@ return [
         'customer' => 'Booked for',
         'price' => 'Price',
         'notes' => 'Notes',
+        'add_to_calendar' => 'Add to Calendar',
     ],
 
     'errors' => [
