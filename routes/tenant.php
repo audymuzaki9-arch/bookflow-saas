@@ -1,0 +1,52 @@
+<?php
+
+use App\Http\Controllers\Tenant\Auth\LoginController as TenantLoginController;
+use App\Http\Controllers\Tenant\Auth\RegisterController;
+use App\Http\Controllers\Tenant\DashboardController;
+use App\Http\Controllers\Tenant\HolidayController;
+use App\Http\Controllers\Tenant\PlanController;
+use App\Http\Controllers\Tenant\ServiceCategoryController;
+use App\Http\Controllers\Tenant\ServiceController;
+use App\Http\Controllers\Tenant\StaffController;
+use App\Http\Controllers\Tenant\WorkingHourController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Tenant Workspace
+|--------------------------------------------------------------------------
+| Business workspace area: services, staff, schedules and holidays.
+| Every query inside is isolated per tenant by the tenancy core.
+*/
+
+Route::middleware('web')->group(function (): void {
+    Route::middleware('guest')->group(function (): void {
+        Route::get('login', [TenantLoginController::class, 'create'])->name('tenant.login');
+        Route::post('login', [TenantLoginController::class, 'store'])->name('tenant.login.store');
+        Route::get('register', [RegisterController::class, 'create'])->name('tenant.register');
+        Route::post('register', [RegisterController::class, 'store'])->name('tenant.register.store');
+    });
+
+    Route::post('logout', [TenantLoginController::class, 'destroy'])->name('tenant.logout');
+
+    Route::prefix('app')
+        ->name('tenant.')
+        ->middleware(['auth', 'tenant', 'role:tenant,staff'])
+        ->group(function (): void {
+            Route::get('/', DashboardController::class)->name('dashboard');
+
+            // Management area: workspace owners only.
+            Route::middleware('role:tenant')->group(function (): void {
+                Route::resource('services', ServiceController::class);
+                Route::resource('categories', ServiceCategoryController::class)
+                    ->except(['show', 'create', 'edit']);
+                Route::get('staff', [StaffController::class, 'index'])->name('staff.index');
+                Route::post('staff', [StaffController::class, 'store'])->name('staff.store');
+                Route::delete('staff/{user}', [StaffController::class, 'destroy'])->name('staff.destroy');
+                Route::get('settings/working-hours', [WorkingHourController::class, 'edit'])->name('working-hours.edit');
+                Route::put('settings/working-hours', [WorkingHourController::class, 'update'])->name('working-hours.update');
+                Route::resource('holidays', HolidayController::class)->except(['show']);
+                Route::get('plan', PlanController::class)->name('plan.show');
+            });
+        });
+});

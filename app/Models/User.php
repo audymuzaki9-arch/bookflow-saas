@@ -65,6 +65,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Whether the user owns and manages a business workspace.
+     */
+    public function isWorkspaceOwner(): bool
+    {
+        return $this->role === self::ROLE_TENANT;
+    }
+
+    /**
      * The tenant bound to the current execution cycle, if any.
      */
     public function currentTenant(): ?Tenant
