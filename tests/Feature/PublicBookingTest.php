@@ -10,6 +10,7 @@ use App\Models\Subscription;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Models\WorkingHour;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -108,6 +109,20 @@ class PublicBookingTest extends TestCase
 
         $this->get(route('booking.slots', [$this->tenant, $service]))
             ->assertOk();
+    }
+
+    public function test_the_day_strip_shows_the_requested_date(): void
+    {
+        $service = $this->createService();
+        $date = now($this->tenant->timezone ?? 'UTC')->addDays(3);
+        $heading = CarbonImmutable::parse($date->toDateString())
+            ->locale(app()->getLocale())
+            ->isoFormat('dddd, MMM D');
+
+        $this->get(route('booking.slots', [$this->tenant, $service, 'date' => $date->toDateString()]))
+            ->assertOk()
+            ->assertSee('Available times on '.$heading)
+            ->assertDontSee('Available times on '.CarbonImmutable::today()->isoFormat('dddd, MMM D'));
     }
 
     public function test_a_guest_can_book_an_available_slot(): void

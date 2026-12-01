@@ -33,14 +33,14 @@ class SlotController extends Controller
     /**
      * Show the date strip, staff picker and open slots of a service.
      */
-    public function show(Tenant $tenant, int $service, ?string $date = null): View
+    public function show(Tenant $tenant, int $service): View
     {
         $this->tenantManager->start($tenant);
 
         $service = Service::query()->where('is_active', true)->findOrFail($service);
 
         $timezone = $tenant->timezone ?? 'UTC';
-        $selected = $this->selectedDate($date, $timezone);
+        $selected = $this->selectedDate(request()->query('date'), $timezone);
         $staffMembers = $this->slots->eligibleStaff($service);
         $selectedStaff = $this->selectedStaff($staffMembers);
 
