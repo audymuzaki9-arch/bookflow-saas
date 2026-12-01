@@ -11,6 +11,7 @@ BookFlow is a white-label appointment booking platform built with Laravel. Busin
 - **Workspace dashboard & month calendar** — today's schedule with confirm/complete/cancel actions, plus a FullCalendar month view colored by booking status.
 - **.ICS downloads** — every confirmation page offers an "Add to Calendar" file (RFC 5545) customers can import anywhere.
 - **Email reminders** — a scheduled command sends one reminder per appointment ahead of the start time.
+- **Self-service password reset** — forgot-password flows for the workspace and admin panels, with throttled endpoints.
 - **Locked web installer** — a guided installer seeds the database, creates the super admin, and locks itself when finished.
 - **Quality baseline** — PSR-12 (Pint), PHPUnit feature suite, Form Request validation, CSRF protection, escaped Blade output, all UI strings translated in `lang/en/`.
 
@@ -63,6 +64,9 @@ Run `php artisan bookflow:send-reminders` manually to send due reminders now (sa
 
 - [Installation Guide](docs/INSTALLATION.md) — hosting requirements, installer, cron, production checklist.
 - [Customization Guide](docs/CUSTOMIZATION.md) — branding, translations, plan configuration, the slot engine's time conventions and where to extend.
+- [Changelog](CHANGELOG.md) — release history per version.
+- [License](LICENSE.md) — commercial license terms.
+- [Listing Assets](listing/ITEM_DESCRIPTION.md) — item description and screenshots for the marketplace page.
 
 ## Project Layout
 

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookFlow SaaS — Preview</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 590px; height: 300px; overflow: hidden; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #eef2ff 0%, #ffffff 55%, #e0e7ff 100%);
+    color: #0f172a;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .banner { width: 590px; height: 300px; padding: 26px 32px; display: flex; gap: 22px; align-items: center; }
+  .left { flex: 1.1; }
+  .brand { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .logo {
+    width: 28px; height: 28px; border-radius: 8px; background: #4f46e5;
+    color: #fff; font-weight: 800; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 14px rgba(79, 70, 229, .35);
+  }
+  .brand span { font-size: 17px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; }
+  h1 { font-size: 21px; line-height: 1.18; letter-spacing: -.5px; font-weight: 800; }
+  h1 .accent { color: #4f46e5; }
+  .tagline { margin-top: 8px; font-size: 11px; color: #475569; line-height: 1.4; max-width: 280px; }
+  .chips { margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    font-size: 9.5px; font-weight: 600; color: #3730a3;
+    background: #fff; border: 1px solid #c7d2fe; border-radius: 999px;
+    padding: 4px 9px; box-shadow: 0 1px 2px rgba(15,23,42,.06);
+  }
+  .right { flex: .9; position: relative; }
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 13px; box-shadow: 0 18px 40px rgba(15, 23, 42, .14);
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .month { font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .dots span { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-left: 3px; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .day { font-size: 8px; color: #94a3b8; text-align: center; font-weight: 600; }
+  .cell {
+    height: 19px; border-radius: 5px; background: #f1f5f9;
+    font-size: 8px; color: #64748b; display: flex; align-items: center; justify-content: center;
+  }
+  .cell.today { background: #4f46e5; color: #fff; font-weight: 700; }
+  .cell .pill { width: 10px; height: 4px; border-radius: 999px; }
+  .p-orange { background: #f59e0b; } .p-indigo { background: #4f46e5; }
+  .p-green { background: #10b981; } .p-red { background: #ef4444; }
+  .stat {
+    position: absolute; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 6px 10px; box-shadow: 0 10px 24px rgba(15,23,42,.12); font-size: 8.5px; color: #64748b;
+  }
+  .stat b { display: block; font-size: 12px; color: #0f172a; }
+  .s1 { top: -10px; right: -6px; }
+  .s2 { bottom: -10px; left: -10px; }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <div class="left">
+      <div class="brand"><div class="logo">B</div><span>BookFlow SaaS</span></div>
+      <h1>Run Your Own<br>Appointment <span class="accent">Booking Platform</span></h1>
+      <p class="tagline">White-label booking pages, a conflict-free slot engine and subscription plans — one Laravel codebase.</p>
+      <div class="chips">
+        <span class="chip">Multi-Tenant</span>
+        <span class="chip">Booking Wizard</span>
+        <span class="chip">Slot Engine</span>
+        <span class="chip">Subscriptions</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="card-head">
+          <span class="month">December 2026</span>
+          <div class="dots"><span class="p-orange"></span><span class="p-indigo"></span><span class="p-green"></span><span class="p-red"></span></div>
+        </div>
+        <div class="grid">
+          <span class="day">M</span><span class="day">T</span><span class="day">W</span><span class="day">T</span><span class="day">F</span><span class="day">S</span><span class="day">S</span>
+          <span class="cell">1</span><span class="cell today">2<span class="pill p-indigo" style="margin-left:3px"></span></span><span class="cell">3</span><span class="cell">4</span><span class="cell">5</span><span class="cell">6</span><span class="cell">7</span>
+          <span class="cell">8</span><span class="cell">9<span class="pill p-orange" style="margin-left:3px"></span></span><span class="cell">10</span><span class="cell">11</span><span class="cell">12</span><span class="cell">13</span><span class="cell">14</span>
+          <span class="cell">15</span><span class="cell">16</span><span class="cell">17<span class="pill p-green" style="margin-left:3px"></span></span><span class="cell">18</span><span class="cell">19</span><span class="cell">20</span><span class="cell">21</span>
+        </div>
+      </div>
+      <div class="stat s1"><b>1</b>bookings today</div>
+      <div class="stat s2"><b>99%</b>conflict-free</div>
+    </div>
+  </div>
+</body>
+</html>
