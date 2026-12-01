@@ -29,5 +29,11 @@ class AppServiceProvider extends ServiceProvider
                 Str::lower((string) $request->string('email')).'|'.$request->ip(),
             ));
         });
+
+        RateLimiter::for('login', function (Request $request): Limit {
+            return Limit::perMinute(5)->by(Str::transliterate(
+                Str::lower((string) $request->string('email')).'|'.$request->ip(),
+            ));
+        });
     }
 }

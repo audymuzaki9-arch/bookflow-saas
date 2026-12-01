@@ -24,9 +24,13 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('web')->group(function (): void {
     Route::middleware('guest')->group(function (): void {
         Route::get('login', [TenantLoginController::class, 'create'])->name('tenant.login');
-        Route::post('login', [TenantLoginController::class, 'store'])->name('tenant.login.store');
+        Route::post('login', [TenantLoginController::class, 'store'])
+            ->middleware('throttle:login')
+            ->name('tenant.login.store');
         Route::get('register', [RegisterController::class, 'create'])->name('tenant.register');
-        Route::post('register', [RegisterController::class, 'store'])->name('tenant.register.store');
+        Route::post('register', [RegisterController::class, 'store'])
+            ->middleware('throttle:login')
+            ->name('tenant.register.store');
     });
 
     Route::post('logout', [TenantLoginController::class, 'destroy'])->name('tenant.logout');
