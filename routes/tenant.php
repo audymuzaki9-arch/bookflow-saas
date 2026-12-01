@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Tenant\AppointmentController;
 use App\Http\Controllers\Tenant\Auth\LoginController as TenantLoginController;
+use App\Http\Controllers\Tenant\Auth\NewPasswordController as TenantNewPasswordController;
+use App\Http\Controllers\Tenant\Auth\PasswordResetLinkController as TenantPasswordResetLinkController;
 use App\Http\Controllers\Tenant\Auth\RegisterController;
 use App\Http\Controllers\Tenant\CalendarController;
 use App\Http\Controllers\Tenant\DashboardController;
@@ -31,6 +33,14 @@ Route::middleware('web')->group(function (): void {
         Route::post('register', [RegisterController::class, 'store'])
             ->middleware('throttle:login')
             ->name('tenant.register.store');
+        Route::get('forgot-password', [TenantPasswordResetLinkController::class, 'create'])->name('tenant.password.request');
+        Route::post('forgot-password', [TenantPasswordResetLinkController::class, 'store'])
+            ->middleware('throttle:login')
+            ->name('tenant.password.email');
+        Route::get('reset-password/{token}', [TenantNewPasswordController::class, 'create'])->name('tenant.password.reset');
+        Route::post('reset-password', [TenantNewPasswordController::class, 'update'])
+            ->middleware('throttle:login')
+            ->name('tenant.password.update');
     });
 
     Route::post('logout', [TenantLoginController::class, 'destroy'])->name('tenant.logout');

@@ -27,6 +27,16 @@ return [
         'invalid_credentials' => 'These credentials do not match our records.',
         'not_admin' => 'This account does not have access to the admin panel.',
         'throttled' => 'Too many sign-in attempts. Please try again in :seconds seconds.',
+        'forgot_title' => 'Forgot Password',
+        'forgot_heading' => 'Reset your admin password',
+        'forgot_intro' => 'Enter your email address and we will send you a reset link.',
+        'forgot_submit' => 'Send Reset Link',
+        'reset_title' => 'Reset Password',
+        'reset_heading' => 'Choose a new password',
+        'reset_password' => 'New Password',
+        'reset_password_confirm' => 'Confirm New Password',
+        'reset_submit' => 'Reset Password',
+        'back_to_login' => 'Back to sign in',
     ],
 
     'dashboard' => [
