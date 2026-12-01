@@ -11,6 +11,33 @@ html {
     font-size: 18px;
 }
 
+/*
+ * Form controls: a softly tinted field background and a firmer border
+ * so every input reads as a distinct, elegant box. Unlayered so these
+ * base styles win over per-view utility defaults; focus switches the
+ * field back to white with the brand accent.
+ */
+input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([type='hidden']):not(.sr-only),
+textarea,
+select {
+    border-color: var(--color-slate-400, #94a3b8);
+    background-color: var(--color-slate-50, #f8fafc);
+    transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([type='hidden']):not(.sr-only):hover,
+textarea:hover,
+select:hover {
+    border-color: var(--color-slate-500, #64748b);
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([type='hidden']):not(.sr-only):focus,
+textarea:focus,
+select:focus {
+    border-color: var(--color-brand-500, #4f46e5);
+    background-color: #ffffff;
+}
+
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
