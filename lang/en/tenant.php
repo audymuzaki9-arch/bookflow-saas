@@ -196,6 +196,7 @@ return [
         'of' => 'of',
         'quota_staff' => 'Staff accounts',
         'quota_services' => 'Services',
+        'quota_bookings' => 'Bookings / month',
         'quota_bookings_month' => 'Bookings / month',
         'unlimited' => 'Unlimited',
         'available_plans' => 'Available Plans',
