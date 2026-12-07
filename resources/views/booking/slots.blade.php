@@ -75,12 +75,11 @@
 
             <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 @foreach ($slots as $slot)
-                    <label class="cursor-pointer">
+                    <label class="slot-chip cursor-pointer" style="--slot-color: {{ $tenant->primary_color ?? '#4f46e5' }}">
                         <input type="radio" name="time" value="{{ $slot['start_at']->setTimezone($timezone)->format('H:i') }}"
                                required
                                class="peer sr-only">
-                        <span class="block rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-center text-sm font-medium text-slate-700 transition peer-checked:border-transparent peer-checked:text-white hover:border-slate-300"
-                              style="--tw-ring-color: {{ $tenant->primary_color ?? '#4f46e5' }}">
+                        <span class="block rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-center text-sm font-medium text-slate-700 transition hover:border-slate-300">
                             {{ $slot['start_at']->setTimezone($timezone)->format('H:i') }}
                         </span>
                     </label>

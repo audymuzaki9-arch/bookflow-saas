@@ -116,6 +116,18 @@ tbody tr:hover {
     background-color: color-mix(in oklab, var(--color-brand-500, #4f46e5) 4%, transparent);
 }
 
+/*
+ * Selected booking time slot: the chip fills with the tenant's brand
+ * color and the time text turns white on top of it, so the chosen
+ * time stays clearly readable.
+ */
+.slot-chip:has(input:checked) span {
+    background-color: var(--slot-color, var(--color-brand-600, #4f46e5));
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--slot-color, #4f46e5) 60%, transparent);
+}
+
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
