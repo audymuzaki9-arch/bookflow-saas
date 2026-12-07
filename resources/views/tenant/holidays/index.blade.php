@@ -26,8 +26,8 @@
                     <tr class="hover:bg-slate-50">
                         <td class="px-4 py-3 font-medium text-slate-900">{{ $holiday->title }}</td>
                         <td class="px-4 py-3 text-slate-700">{{ $holiday->staff?->name ?? __('tenant.holidays.all_staff') }}</td>
-                        <td class="px-4 py-3 text-slate-700">{{ $holiday->start_date->format('M j, Y') }}</td>
-                        <td class="px-4 py-3 text-slate-700">{{ $holiday->end_date->format('M j, Y') }}</td>
+                        <td class="px-4 py-3 text-slate-700">{{ $holiday->start_date->locale(app()->getLocale())->translatedFormat('M j, Y') }}</td>
+                        <td class="px-4 py-3 text-slate-700">{{ $holiday->end_date->locale(app()->getLocale())->translatedFormat('M j, Y') }}</td>
                         <td class="px-4 py-3 text-right">
                             <a href="{{ route('tenant.holidays.edit', $holiday) }}" class="text-xs font-medium text-brand-600 hover:text-brand-700">{{ __('tenant.common.edit') }}</a>
                             <form method="POST" action="{{ route('tenant.holidays.destroy', $holiday) }}" class="inline"

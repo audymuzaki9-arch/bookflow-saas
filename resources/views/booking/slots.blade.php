@@ -25,7 +25,7 @@
                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300' }}"
                @if ($day->isSameDay($selectedDate)) style="background: {{ $tenant->primary_color ?? '#4f46e5' }}" @endif>
                 <span class="block text-xs text-current opacity-70">{{ $day->locale(app()->getLocale())->minDayName }}</span>
-                {{ $day->format('M j') }}
+                {{ $day->locale(app()->getLocale())->translatedFormat('M j') }}
             </a>
         @endforeach
     </div>

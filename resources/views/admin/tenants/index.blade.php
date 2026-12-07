@@ -30,7 +30,7 @@
                         </td>
                         <td class="px-4 py-3 text-slate-700">{{ number_format($tenant->users_count) }}</td>
                         <td class="px-4 py-3 text-slate-700">{{ number_format($tenant->appointments_count) }}</td>
-                        <td class="px-4 py-3 text-slate-600">{{ $tenant->created_at->format('M j, Y') }}</td>
+                        <td class="px-4 py-3 text-slate-600">{{ $tenant->created_at->locale(app()->getLocale())->translatedFormat('M j, Y') }}</td>
                     </tr>
                 @empty
                     <tr>

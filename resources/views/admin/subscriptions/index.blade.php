@@ -31,7 +31,7 @@
                                 {{ __('admin.subscriptions.status_'.str_replace('-', '_', $subscription->status)) }}
                             </span>
                         </td>
-                        <td class="px-4 py-3 text-slate-600">{{ $subscription->ends_at?->format('M j, Y') ?? '—' }}</td>
+                        <td class="px-4 py-3 text-slate-600">{{ $subscription->ends_at?->locale(app()->getLocale())->translatedFormat('M j, Y') ?? '—' }}</td>
                         <td class="px-4 py-3 text-right">
                             @if ($subscription->status === Subscription::STATUS_PENDING)
                                 @if ($subscription->proof_path)

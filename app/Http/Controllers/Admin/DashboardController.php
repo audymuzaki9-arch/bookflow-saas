@@ -65,7 +65,7 @@ class DashboardController extends Controller
             $month = $start->copy()->addMonths($offset);
             $key = $month->format('Y-m');
 
-            $labels[] = $month->format('M Y');
+            $labels[] = $month->locale(app()->getLocale())->translatedFormat('M Y');
             $tenantSeries[] = $tenants[$key] ?? 0;
             $bookingSeries[] = $bookings[$key] ?? 0;
         }
