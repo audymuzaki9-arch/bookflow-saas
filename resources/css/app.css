@@ -143,6 +143,18 @@ button:focus-visible {
 }
 
 /*
+ * Horizontal chip strips (booking day picker): hide the scrollbar but
+ * keep momentum scrolling, like a native app carousel.
+ */
+.no-scrollbar {
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/*
  * Data tables: small uppercase column heads, quiet row separators and
  * a gentle hover on body rows — picked up by every listing screen.
  */

@@ -37,6 +37,7 @@ return [
         'choose_staff' => 'Pilih staf',
         'any_staff' => 'Staf mana pun yang tersedia',
         'choose_time' => 'Jam tersedia pada :date',
+        'continue' => 'Lanjut',
         'no_slots' => 'Tidak ada jam kosong pada hari ini. Silakan pilih hari lain.',
         'selected_slot' => 'Waktu Terpilih',
         'duration_note' => 'Durasi :mins mnt',

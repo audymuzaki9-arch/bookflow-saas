@@ -36,6 +36,7 @@ return [
         'choose_staff' => 'Choose a staff member',
         'any_staff' => 'Any available staff',
         'choose_time' => 'Available times on :date',
+        'continue' => 'Continue',
         'no_slots' => 'No free times on this day. Please pick another day.',
         'selected_slot' => 'Selected Time',
         'duration_note' => 'Duration :mins min',

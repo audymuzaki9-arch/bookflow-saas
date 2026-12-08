@@ -11,7 +11,7 @@
     @stack('scripts')
 </head>
 <body class="min-h-full bg-slate-50 antialiased">
-    <header class="relative overflow-hidden border-b border-slate-200 bg-white">
+    <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
         <div class="pointer-events-none absolute inset-0 -z-10 opacity-60" aria-hidden="true"
              style="background: radial-gradient(600px 140px at 15% -60%, color-mix(in oklab, {{ $tenant->primary_color ?? '#4f46e5' }} 22%, transparent), transparent)"></div>
         <div class="mx-auto flex max-w-3xl items-center gap-3 px-4 py-4">
@@ -26,7 +26,7 @@
         </div>
     </header>
 
-    <main class="mx-auto w-full max-w-3xl px-4 py-8">
+    <main class="mx-auto w-full max-w-3xl px-4 py-6 sm:py-8">
         @if (session('error'))
             <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
                 {{ session('error') }}
