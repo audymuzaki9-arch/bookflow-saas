@@ -4,52 +4,103 @@
 @source '../../storage/framework/views/*.php';
 
 /*
+|--------------------------------------------------------------------------
+| BookFlow design system
+|--------------------------------------------------------------------------
+| The product's shared "expensive" feel lives here, defined once and
+| inherited by every panel: a luminous page wash, deep layered shadows,
+| quiet motion on page load, tactile buttons and refined tables.
+| Unlayered rules intentionally win over per-view utility defaults.
+|--------------------------------------------------------------------------
+*/
+
+/*
  * Global scale: the UI uses rem-based Tailwind sizes, so raising the
  * root font size enlarges the entire design proportionally.
  */
 html {
     font-size: 18px;
+    scroll-behavior: smooth;
 }
 
 /*
- * Form controls: the single elegant field look used by every panel —
- * a softly tinted box with a rounded corner and a whisper of shadow,
- * white with a brand halo while focused. Unlayered so it wins over
- * per-view utility differences; checkboxes/radios keep native boxes
- * but adopt the brand accent.
+ * Page wash: a faint brand light entering from the top-right corner
+ * and a cool counter-glow from the bottom-left, fixed so panels feel
+ * lit rather than flat.
  */
-input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([type='hidden']):not(.sr-only),
-textarea,
-select {
-    border-radius: 0.75rem;
-    background-color: var(--color-slate-50, #f8fafc);
-    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-    padding: 0.65rem 0.9rem;
-    transition: background-color .15s ease, box-shadow .15s ease;
-}
-
-input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([type='hidden']):not(.sr-only):hover,
-textarea:hover,
-select:hover {
-    background-color: var(--color-slate-100, #f1f5f9);
-}
-
-input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([type='hidden']):not(.sr-only):focus,
-textarea:focus,
-select:focus {
-    background-color: #ffffff;
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-brand-500, #4f46e5) 30%, transparent);
-}
-
-input[type='checkbox'],
-input[type='radio'] {
-    accent-color: var(--color-brand-600, #4f46e5);
+body {
+    background-image:
+        radial-gradient(1100px 520px at 85% -10%, color-mix(in oklab, var(--color-brand-500, #4f46e5) 8%, transparent), transparent 70%),
+        radial-gradient(900px 480px at -10% 110%, color-mix(in oklab, var(--color-brand-700, #4338ca) 6%, transparent), transparent 70%);
+    background-attachment: fixed;
 }
 
 /*
- * Refined page furniture shared by every panel: tighter headings,
- * softly tinted text selection, slim scrollbars and a visible
- * keyboard focus ring for links and buttons.
+ * Motion: content rises softly into place on load — the single
+ * impression that separates a template from a product.
+ */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+main {
+    animation: rise .45s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main {
+        animation: none;
+    }
+}
+
+/*
+ * Card depth: every rounded card gains layered, soft shadows — a
+ * hairline contact shadow, an ambient spread and a distant falloff.
+ */
+.rounded-2xl,
+.rounded-3xl {
+    box-shadow:
+        0 1px 2px 0 rgb(15 23 42 / .04),
+        0 4px 12px -2px rgb(15 23 42 / .06),
+        0 16px 40px -12px rgb(15 23 42 / .10);
+}
+
+/*
+ * Tactile controls: buttons react to the pointer with a lift, a
+ * deepened shadow and a subtle press.
+ */
+button,
+[type='submit'] {
+    cursor: pointer;
+}
+
+button {
+    transition: transform .12s ease, box-shadow .2s ease, filter .2s ease, opacity .2s ease;
+}
+
+button:hover {
+    filter: brightness(1.04);
+}
+
+button:active {
+    transform: translateY(1px) scale(.99);
+    filter: brightness(.97);
+}
+
+a {
+    transition: color .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .2s ease, transform .2s ease, opacity .15s ease;
+}
+
+/*
+ * Selection, scrollbars and keyboard focus — the details that make a
+ * product feel finished.
  */
 ::selection {
     background-color: color-mix(in oklab, var(--color-brand-500, #4f46e5) 25%, transparent);
@@ -81,6 +132,10 @@ button:focus-visible {
 *::-webkit-scrollbar-thumb {
     background-color: var(--color-slate-300, #cbd5e1);
     border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-slate-400, #94a3b8);
 }
 
 *::-webkit-scrollbar-track {
@@ -117,6 +172,40 @@ tbody tr:hover {
 }
 
 /*
+ * Form controls: the single elegant field look used by every panel —
+ * a softly tinted box with a rounded corner and a whisper of shadow,
+ * white with a brand halo while focused. Checkboxes/radios keep
+ * native boxes but adopt the brand accent.
+ */
+input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([type='hidden']):not(.sr-only),
+textarea,
+select {
+    border-radius: 0.75rem;
+    background-color: var(--color-slate-50, #f8fafc);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    padding: 0.65rem 0.9rem;
+    transition: background-color .15s ease, box-shadow .15s ease;
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([type='hidden']):not(.sr-only):hover,
+textarea:hover,
+select:hover {
+    background-color: var(--color-slate-100, #f1f5f9);
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([type='hidden']):not(.sr-only):focus,
+textarea:focus,
+select:focus {
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-brand-500, #4f46e5) 30%, transparent);
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+    accent-color: var(--color-brand-600, #4f46e5);
+}
+
+/*
  * Selected booking time slot: the chip fills with the tenant's brand
  * color and the time text turns white on top of it, so the chosen
  * time stays clearly readable.
@@ -126,7 +215,13 @@ tbody tr:hover {
     border-color: transparent;
     color: #ffffff;
     box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--slot-color, #4f46e5) 60%, transparent);
+    transform: translateY(-1px);
 }
+
+/*
+ * Panels with dark gradient sidebars keep their nav styling in the
+ * layout components themselves.
+ */
 
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
