@@ -47,9 +47,16 @@
             </div>
         </dl>
 
-        <a href="{{ route('booking.ics', [$tenant, $appointment->booking_code]) }}"
-           class="mt-8 inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-lg">
-            📅 {{ __('booking.confirmation.add_to_calendar') }}
-        </a>
+        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href="{{ route('booking.ics', [$tenant, $appointment->booking_code]) }}"
+               class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-lg">
+                📅 {{ __('booking.confirmation.add_to_calendar') }}
+            </a>
+            <a href="{{ route('booking.home', $tenant) }}"
+               class="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+               style="background: {{ $tenant->primary_color ?? '#4f46e5' }}; box-shadow: 0 10px 24px -10px color-mix(in oklab, {{ $tenant->primary_color ?? '#4f46e5' }} 60%, transparent)">
+                {{ __('booking.confirmation.back') }} →
+            </a>
+        </div>
     </div>
 </x-booking.layout>

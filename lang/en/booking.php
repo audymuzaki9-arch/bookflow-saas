@@ -65,6 +65,7 @@ return [
         'price' => 'Price',
         'notes' => 'Notes',
         'add_to_calendar' => 'Add to Calendar',
+        'back' => 'Back to Booking Page',
     ],
 
     'errors' => [

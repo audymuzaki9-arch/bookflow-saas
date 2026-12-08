@@ -66,6 +66,7 @@ return [
         'price' => 'Harga',
         'notes' => 'Catatan',
         'add_to_calendar' => 'Tambah ke Kalender',
+        'back' => 'Kembali ke Halaman Booking',
     ],
 
     'errors' => [
